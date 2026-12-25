@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <NoWarn>1701;1702;1591</NoWarn>
+    <!-- Release version: the git tag must be v$(Version). -->
+    <Version>1.0.0</Version>
+    <Description>Shows your Squire companion: life, real skill damage and speed, rage, souls, stolen modifiers and whether it is linked. Display only; it never clicks or types.</Description>
+    <!-- Opts into GameHelper2's packaging (Plugins/Directory.Build.targets): generates plugin.json and the zip. -->
+    <PluginRepository>https://github.com/APXEOLOG/GameHelper2-SquireInfo</PluginRepository>
+    <!-- The first GameHelper2 for PoE2 1.0.1, which this was tested with. -->
+    <PluginGameHelperMin>3.0.12</PluginGameHelperMin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- drawtest is a separate program that draws the small window with sample data into a picture. -->
+    <Compile Remove="drawtest\**" />
+    <EmbeddedResource Include="icons\*.png" LogicalName="%(Filename)" />
+    <None Update="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\..\GameHelper\GameHelper.csproj" Private="false" />
+  </ItemGroup>
+
+</Project>
